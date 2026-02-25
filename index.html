@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Champions Quiz</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d1b5e">
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:radial-gradient(circle at top,#1a237e,#000428);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+width:95%;
+max-width:500px;
+background:#0d1b5e;
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 25px #2196f3;
+text-align:center;
+}
+
+.option{
+background:#1f2e8a;
+padding:10px;
+margin:8px 0;
+border-radius:8px;
+cursor:pointer;
+}
+
+.correct{background:green!important;}
+.wrong{background:red!important;}
+
+button{
+padding:8px 15px;
+margin:5px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+font-weight:bold;
+}
+
+#nextBtn{background:#2196f3;color:white;display:none;}
+#restartBtn{background:purple;color:white;display:none;}
+#fiftyBtn{background:orange;color:black;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Champions Quiz ⚽🏆</h2>
+<div>💰 Moedas: <span id="coins">0</span></div>
+<div>⏱ Tempo: <span id="time">15</span>s</div>
+<div id="question"></div>
+<div id="options"></div>
+<button id="fiftyBtn">50/50</button>
+<button id="nextBtn">Próxima</button>
+<div id="score"></div>
+<button id="restartBtn">Jogar Novamente</button>
+</div>
+
+<script>
+if("serviceWorker" in navigator){
+navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+<script src="game.js"></script>
+
+</body>
+</html>
